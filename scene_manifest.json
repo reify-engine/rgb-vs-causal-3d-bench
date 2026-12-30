@@ -1,0 +1,72 @@
+{
+  "schema": "reify.scene_manifest/1",
+  "atmosphere": {
+    "sky_zenith": [0.10, 0.16, 0.28],
+    "sky_horizon": [0.36, 0.44, 0.56],
+    "ambient_sky": [0.26, 0.30, 0.38],
+    "ambient_ground": [0.12, 0.12, 0.14],
+    "fog_color": [0.28, 0.34, 0.44],
+    "fog_density": 0.002,
+    "exposure": 1.10
+  },
+  "materials": [
+    {
+      "id": 0,
+      "name": "arena_floor_slate",
+      "base_color_factor": [0.22, 0.25, 0.30, 1.0],
+      "metallic": 0.05,
+      "roughness": 0.80
+    },
+    {
+      "id": 1,
+      "name": "occluder_pillar_steel",
+      "base_color_factor": [0.32, 0.38, 0.46, 1.0],
+      "metallic": 0.40,
+      "roughness": 0.45
+    },
+    {
+      "id": 2,
+      "name": "camouflage_concrete",
+      "base_color_factor": [0.54, 0.56, 0.58, 1.0],
+      "metallic": 0.02,
+      "roughness": 0.90
+    },
+    {
+      "id": 3,
+      "name": "visible_beacon_amber",
+      "base_color_factor": [0.96, 0.68, 0.14, 1.0],
+      "metallic": 0.25,
+      "roughness": 0.32,
+      "emissive_factor": [0.35, 0.20, 0.02]
+    },
+    {
+      "id": 4,
+      "name": "target_crimson",
+      "base_color_factor": [0.92, 0.20, 0.22, 1.0],
+      "metallic": 0.20,
+      "roughness": 0.38
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "source": "procedural",
+      "preset": "plane",
+      "size": [20.0, 0.1, 16.0],
+      "default_material_id": 0
+    },
+    {
+      "id": 1,
+      "source": "procedural",
+      "preset": "box",
+      "size": [1.0, 1.0, 1.0],
+      "default_material_id": 1
+    },
+    {
+      "id": 2,
+      "source": "procedural",
+      "preset": "unit_cube",
+      "default_material_id": 4
+    }
+  ]
+}
