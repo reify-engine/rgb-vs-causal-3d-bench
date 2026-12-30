@@ -1,0 +1,109 @@
+{
+  "schema": "reify.float_divergence_receipts/1",
+  "date": "2026-12-30",
+  "ticks": 3600,
+  "hz": 60,
+  "canonical_det_sha256": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973",
+  "environments": {
+    "macos_arm64": {
+      "cpu": "Apple M4 Max",
+      "arch": "arm64",
+      "compiler": "Apple Clang"
+    },
+    "linux_x86_64": {
+      "cpu": "AMD EPYC 9B45",
+      "arch": "x86_64",
+      "os": "Ubuntu 24.04",
+      "glibc": "2.39-0ubuntu8.14",
+      "compilers": [
+        "Ubuntu clang version 18.1.3 (1ubuntu1)",
+        "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+      ]
+    }
+  },
+  "trajectory_sha256": {
+    "arm64_clang_libm_fma_on": "3728169fba077a90de562d3a2d0ac52a1cb606c16b8ff99480d4bc0a59f1d5f3",
+    "arm64_clang_libm_off": "9c610cbcf852d9364cccfa4bc9504ac144e2c383be1cb27fd7dbc5df0d77f49f",
+    "arm64_clang_det_off": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973",
+    "x86_64_clang18_libm_default": "860f7b71bf548916aaca6711606d56fc5dd6232f8340873ba97a836a041864cd",
+    "x86_64_clang18_libm_fma_on": "1939face43836614e5d1006eb7a56e7160428fd8c6091edc66b47a506eaf82f5",
+    "x86_64_clang18_libm_off": "860f7b71bf548916aaca6711606d56fc5dd6232f8340873ba97a836a041864cd",
+    "x86_64_clang18_det_off": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973",
+    "x86_64_clang18_det_avx2_off": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973",
+    "x86_64_gcc13_libm_default": "860f7b71bf548916aaca6711606d56fc5dd6232f8340873ba97a836a041864cd",
+    "x86_64_gcc13_libm_gnu_fma": "1110fabed5100b80143bd28b409269c8b825895452f2c14a048c633ddecf88e3",
+    "x86_64_gcc13_libm_off": "860f7b71bf548916aaca6711606d56fc5dd6232f8340873ba97a836a041864cd",
+    "x86_64_gcc13_det_off": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973",
+    "x86_64_gcc13_det_avx2_off": "c8dd6090f3fbb004c19797c2107873d5affef0b441d8fae90f5e83e14390a973"
+  },
+  "pairwise_divergence": [
+    {"a": "arm64_clang_libm_fma_on", "b": "x86_64_clang18_libm_default", "first_bit_diff_tick": 12, "over_1_rad_tick": 621, "max_abs_delta_b_rad": 34.3117},
+    {"a": "arm64_clang_libm_fma_on", "b": "x86_64_gcc13_libm_default", "first_bit_diff_tick": 12, "over_1_rad_tick": 621, "max_abs_delta_b_rad": 34.3117},
+    {"a": "x86_64_clang18_libm_fma_on", "b": "x86_64_clang18_libm_off", "first_bit_diff_tick": 12, "over_1_rad_tick": 621, "max_abs_delta_b_rad": 14.9751},
+    {"a": "x86_64_gcc13_libm_gnu_fma", "b": "x86_64_gcc13_libm_off", "first_bit_diff_tick": 12, "over_1_rad_tick": 622, "max_abs_delta_b_rad": 9.5937},
+    {"a": "arm64_clang_libm_fma_on", "b": "x86_64_gcc13_libm_gnu_fma", "first_bit_diff_tick": 69, "over_1_rad_tick": 1341, "max_abs_delta_b_rad": 40.3712},
+    {"a": "x86_64_clang18_libm_fma_on", "b": "x86_64_gcc13_libm_gnu_fma", "first_bit_diff_tick": 69, "over_1_rad_tick": 1342, "max_abs_delta_b_rad": 17.2938},
+    {"a": "arm64_clang_libm_fma_on", "b": "x86_64_clang18_libm_fma_on", "first_bit_diff_tick": 232, "over_1_rad_tick": 1492, "max_abs_delta_b_rad": 34.6376},
+    {"a": "arm64_clang_libm_off", "b": "x86_64_clang18_libm_off", "first_bit_diff_tick": 246, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0017},
+    {"a": "arm64_clang_libm_off", "b": "x86_64_gcc13_libm_off", "first_bit_diff_tick": 246, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0017},
+    {"a": "arm64_clang_det_off", "b": "x86_64_clang18_det_off", "first_bit_diff_tick": null, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0},
+    {"a": "arm64_clang_det_off", "b": "x86_64_clang18_det_avx2_off", "first_bit_diff_tick": null, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0},
+    {"a": "arm64_clang_det_off", "b": "x86_64_gcc13_det_off", "first_bit_diff_tick": null, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0},
+    {"a": "arm64_clang_det_off", "b": "x86_64_gcc13_det_avx2_off", "first_bit_diff_tick": null, "over_1_rad_tick": null, "max_abs_delta_b_rad": 0.0}
+  ],
+  "det_math_benchmark_ns_per_call": {
+    "samples": 10000000,
+    "apple_m4_max_arm64_asimd": {
+      "det_sin_scalar": 7.072,
+      "det_cos_scalar": 6.555,
+      "det_sincos_scalar": 6.583,
+      "det_sin_batch_simd": 2.414,
+      "det_cos_batch_simd": 2.368,
+      "libm_std_sin_f32": 3.694,
+      "libm_std_cos_f32": 2.583
+    },
+    "epyc_9b45_x86_64_clang18_avx2": {
+      "det_sin_scalar": 6.532,
+      "det_cos_scalar": 6.531,
+      "det_sincos_scalar": 6.899,
+      "det_sin_batch_simd": 1.547,
+      "det_cos_batch_simd": 1.543,
+      "libm_std_sin_f32": 1.744,
+      "libm_std_cos_f32": 1.777
+    },
+    "epyc_9b45_x86_64_gcc13_avx2": {
+      "det_sin_scalar": 7.204,
+      "det_cos_scalar": 7.205,
+      "det_sincos_scalar": 7.454,
+      "det_sin_batch_simd": 1.633,
+      "det_cos_batch_simd": 1.633,
+      "libm_std_sin_f32": 1.833,
+      "libm_std_cos_f32": 1.891
+    }
+  },
+  "det_math_accuracy_vs_f64": {
+    "exhaustive_2m12_to_2pi": {
+      "samples": 122228700,
+      "sin_max_abs": 5.995e-8,
+      "cos_max_abs": 6.019e-8,
+      "max_ulp_abs_y_ge_0_5": 1,
+      "max_ulp_abs_y_ge_0_1": 2,
+      "raw_max_ulp_sin_near_root": 8553,
+      "raw_max_ulp_cos_near_root": 122519
+    },
+    "uniform_neg1000_to_1000": {
+      "samples": 10000000,
+      "sin_max_abs": 6.011e-8,
+      "cos_max_abs": 6.023e-8,
+      "max_ulp_abs_y_ge_0_5": 1,
+      "max_ulp_abs_y_ge_0_1": 2
+    },
+    "payne_hanek_2p20_to_2p28": {
+      "samples": 1000000,
+      "sin_max_abs": 6.006e-8,
+      "cos_max_abs": 5.986e-8,
+      "max_ulp_abs_y_ge_0_5": 1,
+      "max_ulp_abs_y_ge_0_1": 2
+    }
+  }
+}

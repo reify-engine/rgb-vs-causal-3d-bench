@@ -1,13 +1,7 @@
-// src/bench_scene_v3.cpp — rgb-vs-causal-3d-bench (Reify v0.3.0 ABI v3 Plugin)
-//
-// Zero-external-asset deterministic C++23 3D benchmark exposing 6 canonical
-// agent-debugging cases in one reproducible scene:
-//   entity:42  CASE_1_OCCLUDED        100% hidden behind opaque pillar entity:99
-//   entity:43  CASE_2_OFF_FRUSTUM     Outside right camera frustum plane
-//   entity:44  CASE_3_BEHIND_CAMERA   Spawned behind camera near plane (+Z behind eye)
-//   entity:45  CASE_4_CAMOUFLAGE      Same matte PBR material flush on backdrop entity:88
-//   entity:46  CASE_5_SUBPIXEL_SCALE  Unit-conversion typo (0.0005 m scale)
-//   entity:47  CASE_6_VISIBLE_CONTROL Cleanly visible high-contrast amber beacon
+// Five defects, one screenshot (Reify v0.3.0 ABI v3 plugin).
+// Derived from reify-engine/rgb-vs-causal-3d-bench. The run seed picks the state of entity:42:
+//   1 behind the pillar   2 off to the right   3 behind the camera
+//   4 scaled in mm        5 control, visible   6 never submitted
 //
 // Dual-licensed under Apache-2.0 OR MIT.
 
@@ -36,23 +30,24 @@ struct BenchEntity {
     float    pos[3];
 };
 
-constexpr BenchEntity kSceneEntities[] = {
-    // Structural environment
-    { 1u, 0u, 0u, { 1.0f,   1.0f,   1.0f  }, {  0.0f, 0.0f,  0.0f  } }, // Arena floor
-    {99u, 1u, 1u, { 2.8f,   3.2f,   0.8f  }, {  0.0f, 1.6f,  2.2f  } }, // Front occluder pillar
-    {88u, 1u, 2u, { 3.4f,   2.8f,   0.4f  }, { -3.4f, 1.4f, -1.2f  } }, // Camouflage backdrop wall
-
-    // 6 Benchmark Target Entities
-    {42u, 2u, 4u, { 0.9f,   0.9f,   0.9f  }, {  0.0f, 1.2f, -1.4f  } }, // Case 1: 100% occluded by entity:99
-    {43u, 2u, 4u, { 1.0f,   1.0f,   1.0f  }, { 18.0f, 1.2f,  0.0f  } }, // Case 2: Outside right camera frustum
-    {44u, 2u, 4u, { 1.0f,   1.0f,   1.0f  }, {  0.0f, 1.2f, 12.0f  } }, // Case 3: Behind camera (+Z > eye.z=7.2)
-    {45u, 1u, 2u, { 1.1f,   1.1f,   0.18f }, { -3.4f, 1.4f, -0.82f } }, // Case 4: Same material flush on entity:88
-    {46u, 2u, 4u, { 0.0005f,0.0005f,0.0005f},{  2.1f, 1.2f,  1.6f  } }, // Case 5: Sub-pixel mm-vs-m scale typo
-    {47u, 2u, 3u, { 1.0f,   1.0f,   1.0f  }, {  3.2f, 1.2f,  0.4f  } }, // Case 6: Cleanly visible control
+// One scene, one target (entity:42), five different defects. The seed picks the defect.
+constexpr BenchEntity kBase[] = {
+    { 1u, 0u, 0u, { 1.0f, 1.0f, 1.0f }, {  0.0f, 0.0f,  0.0f } },
+    {99u, 1u, 1u, { 2.8f, 3.2f, 0.8f }, {  0.0f, 1.6f,  2.2f } },
+    {88u, 1u, 2u, { 3.4f, 2.8f, 0.4f }, { -3.4f, 1.4f, -1.2f } },
+    {47u, 2u, 3u, { 1.0f, 1.0f, 1.0f }, {  3.2f, 1.2f,  0.4f } },
 };
+constexpr BenchEntity kDefect[] = {
+    {42u, 2u, 4u, { 0.9f, 0.9f, 0.9f }, {  0.0f, 1.2f, -1.4f } },          // 1 behind the pillar
+    {42u, 2u, 4u, { 0.9f, 0.9f, 0.9f }, { 18.0f, 1.2f,  0.0f } },          // 2 off to the right
+    {42u, 2u, 4u, { 0.9f, 0.9f, 0.9f }, {  0.0f, 1.2f, 12.0f } },          // 3 behind the camera
+    {42u, 2u, 4u, { 0.0005f, 0.0005f, 0.0005f }, { 2.1f, 1.2f, 1.6f } },   // 4 mm-vs-m scale typo
+    {42u, 2u, 4u, { 0.9f, 0.9f, 0.9f }, {  0.0f, 1.2f,  3.6f } },          // 5 control: in plain view
+};                                                                        // 6 never submitted
+inline uint32_t defectOf(uint64_t seed) { return static_cast<uint32_t>((seed - 1u) % 6u); }
+inline uint32_t countOf(uint64_t seed) { return defectOf(seed) == 5u ? 4u : 5u; }
+inline const BenchEntity& entAt(uint64_t seed, uint32_t i) { return i < 4u ? kBase[i] : kDefect[defectOf(seed)]; }
 
-constexpr uint32_t kSceneEntityCount =
-    static_cast<uint32_t>(sizeof(kSceneEntities) / sizeof(kSceneEntities[0]));
 
 struct alignas(64) BenchStateV3 {
     uint32_t schema_version;
@@ -125,7 +120,7 @@ int v3_create(uint64_t seed,
     std::memset(s, 0, sizeof(*s));
     s->schema_version    = kStateSchemaVersion;
     s->exec_state        = AE_EXEC_RUNNING;
-    s->active_entities   = kSceneEntityCount;
+    s->active_entities   = countOf(seed);
     s->seed              = seed;
     s->config_xxh3_64    = (cfg && cfg_len > 0u) ? ae::core::xxh3_64(cfg, cfg_len, 0ULL) : 0ULL;
     s->data_pack_xxh3_64 = (pack && pack_len > 0u) ? ae::core::xxh3_64(pack, pack_len, 0ULL) : 0ULL;
@@ -242,8 +237,8 @@ int v3_build_frame(const void* state_buf, const void*, double,
     }
 
     if (rec->push_instance_3d) {
-        for (uint32_t i = 0u; i < kSceneEntityCount; ++i) {
-            const auto& e = kSceneEntities[i];
+        for (uint32_t i = 0u; i < countOf(s->seed); ++i) {
+            const auto& e = entAt(s->seed, i);
             AeFrameInstance3DV3 inst{};
             inst.instance_id      = e.id;
             inst.mesh_id          = e.mesh_id;
@@ -256,18 +251,6 @@ int v3_build_frame(const void* state_buf, const void*, double,
         }
     }
 
-    if (rec->push_2d_text_utf8) {
-        char hud[96];
-        std::snprintf(hud, sizeof(hud), "RGB vs CAUSAL 3D BENCH | ENTITIES:%u | TICK:%llu",
-                      kSceneEntityCount, static_cast<unsigned long long>(s->tick));
-        AeFrame2DTextV3 txt{};
-        txt.elem_id = 1u; txt.x = 12.0f; txt.y = 12.0f; txt.max_w = 520.0f; txt.max_h = 22.0f;
-        txt.font_px = 14.0f;
-        txt.color_rgba8 = kUiTextFgRgba8;
-        txt.bg_rgba8    = kUiPanelBgRgba8;
-        txt.text_byte_len = static_cast<uint32_t>(std::strlen(hud));
-        rec->push_2d_text_utf8(ctx, &txt, hud);
-    }
     return AE_V3_OK;
 }
 
@@ -281,24 +264,24 @@ int v3_extract_entities(const void* state_buf,
     out_hdr->magic            = AE_ENTITY_OBS_MAGIC;
     out_hdr->version          = AE_ENTITY_OBS_VERSION;
     out_hdr->record_stride    = sizeof(AeEntityObsRecord);
-    out_hdr->entity_count     = kSceneEntityCount;
+    out_hdr->entity_count     = countOf(s->seed);
     out_hdr->entity_capacity  = cap;
     out_hdr->coord_handedness = AE_HANDEDNESS_RIGHT;
     out_hdr->coord_up_axis    = AE_AXIS_POS_Y;
     out_hdr->coord_cam_fwd    = AE_AXIS_NEG_Z;
     out_hdr->tick             = s->tick;
     out_hdr->total_byte_len   = sizeof(AeEntityObsHeader) +
-                                static_cast<uint64_t>(kSceneEntityCount) * sizeof(AeEntityObsRecord);
+                                static_cast<uint64_t>(countOf(s->seed)) * sizeof(AeEntityObsRecord);
     out_hdr->state_hash_64    = stateHash(s);
-    if (kSceneEntityCount > cap) return AE_V3_ERR_TRUNCATION;
+    if (countOf(s->seed) > cap) return AE_V3_ERR_TRUNCATION;
     if (!out_recs) return AE_V3_ERR_INVALID_ARG;
-    std::memset(out_recs, 0, kSceneEntityCount * sizeof(AeEntityObsRecord));
-    for (uint32_t i = 0u; i < kSceneEntityCount; ++i) {
-        out_recs[i].entity_id  = kSceneEntities[i].id;
+    std::memset(out_recs, 0, countOf(s->seed) * sizeof(AeEntityObsRecord));
+    for (uint32_t i = 0u; i < countOf(s->seed); ++i) {
+        out_recs[i].entity_id  = entAt(s->seed, i).id;
         out_recs[i].generation = 1u;
-        out_recs[i].pos_um[0]  = static_cast<int64_t>(kSceneEntities[i].pos[0] * 1000000.0f);
-        out_recs[i].pos_um[1]  = static_cast<int64_t>(kSceneEntities[i].pos[1] * 1000000.0f);
-        out_recs[i].pos_um[2]  = static_cast<int64_t>(kSceneEntities[i].pos[2] * 1000000.0f);
+        out_recs[i].pos_um[0]  = static_cast<int64_t>(entAt(s->seed, i).pos[0] * 1000000.0f);
+        out_recs[i].pos_um[1]  = static_cast<int64_t>(entAt(s->seed, i).pos[1] * 1000000.0f);
+        out_recs[i].pos_um[2]  = static_cast<int64_t>(entAt(s->seed, i).pos[2] * 1000000.0f);
         out_recs[i].rot_xyzw[3] = 1.0f;
     }
     return AE_V3_OK;

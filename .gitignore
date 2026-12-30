@@ -1,6 +1,6 @@
 build/
-out/
-*.aei3
-*.png
-__pycache__/
+*.o
+*.dylib
+*.so
+03-play-q16-wasm-kernel/wasm/
 .DS_Store

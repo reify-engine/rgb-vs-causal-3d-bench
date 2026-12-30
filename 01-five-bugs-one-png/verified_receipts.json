@@ -1,0 +1,49 @@
+{
+  "schema": "reify.five_bugs_one_png_receipts/1",
+  "date": "2026-12-30",
+  "reify_sdk_version": "0.3.0",
+  "resolution": [1280, 720],
+  "target": "entity:42",
+  "macos_arm64_metal_t1": {
+    "hardware": "Apple M4 Max (ARM64, Metal)",
+    "tier": "T1",
+    "defects_byte_identical": true,
+    "control_differs": true,
+    "cases": [
+      {"seed": 1, "defect": "occluded_behind_pillar", "png_file": "inspect_rgb.png", "sha256": "def2a312603c455608f5af60a393b03421e824a6736f4a9eb776ba3ddeffd9e9", "reason": "OCCLUDED_BY_DEPTH", "visible_pixels": 0},
+      {"seed": 2, "defect": "outside_frustum_right", "png_file": "inspect_rgb.png", "sha256": "def2a312603c455608f5af60a393b03421e824a6736f4a9eb776ba3ddeffd9e9", "reason": "OUTSIDE_FRUSTUM", "visible_pixels": 0},
+      {"seed": 3, "defect": "behind_camera", "png_file": "inspect_rgb.png", "sha256": "def2a312603c455608f5af60a393b03421e824a6736f4a9eb776ba3ddeffd9e9", "reason": "OUTSIDE_FRUSTUM", "visible_pixels": 0},
+      {"seed": 4, "defect": "subpixel_scale_0.0005", "png_file": "inspect_rgb.png", "sha256": "def2a312603c455608f5af60a393b03421e824a6736f4a9eb776ba3ddeffd9e9", "reason": "SUBPIXEL_OR_CULLED", "visible_pixels": 0},
+      {"seed": 5, "defect": "control_visible", "png_file": "inspect_rgb.png", "sha256": "94a9509755deb83f4d8cc3b6b8071529b246f162e51e2fb15438cd0f148ae0fc", "reason": "VISIBLE", "visible_pixels": 62460},
+      {"seed": 6, "defect": "not_submitted", "png_file": "inspect_rgb.png", "sha256": "def2a312603c455608f5af60a393b03421e824a6736f4a9eb776ba3ddeffd9e9", "reason": "NOT_SUBMITTED", "visible_pixels": 0}
+    ]
+  },
+  "linux_x86_64_vulkan_t1": {
+    "hardware": "AMD EPYC 9B45 + NVIDIA RTX PRO 6000 Blackwell Server Edition (Driver 595.112.07, Ubuntu 24.04)",
+    "tier": "T1",
+    "defects_byte_identical": true,
+    "control_differs": true,
+    "cases": [
+      {"seed": 1, "defect": "occluded_behind_pillar", "png_file": "ch0_rgb.png", "sha256": "8c259e17728e76740d106776961f33ee08a4634e45e2f0c2ec6b1f39a6f1f97b", "reason": "DEPTH_OCCLUDED", "visible_pixels": 0},
+      {"seed": 2, "defect": "outside_frustum_right", "png_file": "ch0_rgb.png", "sha256": "8c259e17728e76740d106776961f33ee08a4634e45e2f0c2ec6b1f39a6f1f97b", "reason": "OUT_OF_FRUSTUM", "visible_pixels": 0},
+      {"seed": 3, "defect": "behind_camera", "png_file": "ch0_rgb.png", "sha256": "8c259e17728e76740d106776961f33ee08a4634e45e2f0c2ec6b1f39a6f1f97b", "reason": "OUT_OF_FRUSTUM", "visible_pixels": 0},
+      {"seed": 4, "defect": "subpixel_scale_0.0005", "png_file": "ch0_rgb.png", "sha256": "8c259e17728e76740d106776961f33ee08a4634e45e2f0c2ec6b1f39a6f1f97b", "reason": "DEGENERATE_OR_SUBPIXEL", "visible_pixels": 0},
+      {"seed": 5, "defect": "control_visible", "png_file": "ch0_rgb.png", "sha256": "da54bc708eb56cfd5cffca5809bd37c80a7a9f9a24f438c5dc51ca6527abbc1f", "reason": "VISIBLE", "visible_pixels": 62460},
+      {"seed": 6, "defect": "not_submitted", "png_file": "ch0_rgb.png", "sha256": "8c259e17728e76740d106776961f33ee08a4634e45e2f0c2ec6b1f39a6f1f97b", "reason": "NOT_SUBMITTED", "visible_pixels": 0}
+    ]
+  },
+  "linux_x86_64_vulkan_t3": {
+    "hardware": "AMD EPYC 9B45 + NVIDIA RTX PRO 6000 Blackwell Server Edition (Driver 595.112.07, Ubuntu 24.04)",
+    "tier": "T3",
+    "depth_shadow_id_defects_byte_identical": true,
+    "rgb_note": "T3 indirect/RT lighting bounce introduces <=5/255 imperceptible RGB delta for seeds 1-3 vs seeds 4/6 (seed 4 == seed 6 byte-identical); depth, shadow, and object_draw_id channels remain 5/5 byte-identical; why-invisible diagnoses 6/6 exact root causes.",
+    "cases": [
+      {"seed": 1, "ch0_rgb_sha256": "e4601caafb590b9a1b1c1cafa8042ee7ada043276e745aeccd2e7d20010ac420", "depth_sha256": "f56d401ca2403a719b101dbf282b88460019d05d2bb033b0cbf7b6d99d9bca23", "shadow_sha256": "2c3d4f99983705386d75da2f4bfe3a603f97799ecb598256b7bb9f4d2ad66a2c", "packed_id_sha256": "623aae43acf472fe48bd2f11add05cf94e1175ec7039dd902bfa715b1d4516f5", "max_rgb_delta_vs_seed6": 5, "reason": "DEPTH_OCCLUDED", "stage": "DEPTH_TEST", "visible_pixels": 0},
+      {"seed": 2, "ch0_rgb_sha256": "7b5868eaca2ec04349e87830db5f57580e000adae4f6ec1f3c00ee8d97dbee87", "depth_sha256": "f56d401ca2403a719b101dbf282b88460019d05d2bb033b0cbf7b6d99d9bca23", "shadow_sha256": "2c3d4f99983705386d75da2f4bfe3a603f97799ecb598256b7bb9f4d2ad66a2c", "packed_id_sha256": "623aae43acf472fe48bd2f11add05cf94e1175ec7039dd902bfa715b1d4516f5", "max_rgb_delta_vs_seed6": 1, "reason": "OUT_OF_FRUSTUM", "stage": "FRUSTUM_CULL", "visible_pixels": 0},
+      {"seed": 3, "ch0_rgb_sha256": "4cf81505aa56989a7eb269a0fa951aefd8a776a366191db307ebe4b386e52dff", "depth_sha256": "f56d401ca2403a719b101dbf282b88460019d05d2bb033b0cbf7b6d99d9bca23", "shadow_sha256": "2c3d4f99983705386d75da2f4bfe3a603f97799ecb598256b7bb9f4d2ad66a2c", "packed_id_sha256": "623aae43acf472fe48bd2f11add05cf94e1175ec7039dd902bfa715b1d4516f5", "max_rgb_delta_vs_seed6": 2, "reason": "OUT_OF_FRUSTUM", "stage": "FRUSTUM_CULL", "visible_pixels": 0},
+      {"seed": 4, "ch0_rgb_sha256": "bac32030cb58e96ea8875ccee41a6279f046655b533cd1aaf3df62c42c60ee54", "depth_sha256": "f56d401ca2403a719b101dbf282b88460019d05d2bb033b0cbf7b6d99d9bca23", "shadow_sha256": "2c3d4f99983705386d75da2f4bfe3a603f97799ecb598256b7bb9f4d2ad66a2c", "packed_id_sha256": "623aae43acf472fe48bd2f11add05cf94e1175ec7039dd902bfa715b1d4516f5", "max_rgb_delta_vs_seed6": 0, "reason": "DEGENERATE_OR_SUBPIXEL", "stage": "RASTER", "visible_pixels": 0},
+      {"seed": 5, "ch0_rgb_sha256": "05d3ab15297a428307b0a235f237b9d1f6f16d6e353813e49421d60f7f2d1d6b", "depth_sha256": "9033a60d73957f82f684bc606238a596c0036c6e180c2052d43a2011a4f7db35", "shadow_sha256": "8e2561d1ef3307c39199c4308dc463f4389c144e69936d719f8db44bc1c9b5b3", "packed_id_sha256": "b0d3653fb5889c45aa86bb1d277fd279f1d096d491e9dc7bb7f4438e6fb9c109", "max_rgb_delta_vs_seed6": 115, "reason": "VISIBLE", "stage": "RASTER", "visible_pixels": 62470},
+      {"seed": 6, "ch0_rgb_sha256": "bac32030cb58e96ea8875ccee41a6279f046655b533cd1aaf3df62c42c60ee54", "depth_sha256": "f56d401ca2403a719b101dbf282b88460019d05d2bb033b0cbf7b6d99d9bca23", "shadow_sha256": "2c3d4f99983705386d75da2f4bfe3a603f97799ecb598256b7bb9f4d2ad66a2c", "packed_id_sha256": "623aae43acf472fe48bd2f11add05cf94e1175ec7039dd902bfa715b1d4516f5", "max_rgb_delta_vs_seed6": 0, "reason": "NOT_SUBMITTED", "stage": "SUBMISSION", "visible_pixels": 0}
+    ]
+  }
+}
