@@ -1,7 +1,7 @@
 # `rgb-vs-causal-3d-bench` — Why 3D PNG Screenshots Lie to Coding Agents
 
 > [!IMPORTANT]
-> **★ Star the Main Engine Repository: [`https://github.com/reify-engine/reify`](https://github.com/reify-engine/reify)** · **[▶ Play Live 4-Universe C++23 WASM Challenge (0 install)](https://reify-engine.dev/play/)**
+> **★ Star the Main Engine Repository: [`https://github.com/reify-engine/reify`](https://github.com/reify-engine/reify)** · **[▶ Play Live 149 KB (47 KB gzipped) C++23 WASM Challenge (0 install)](https://reify-engine.dev/play/)** · **[Built with Reify: SUBSTRATA](https://reify-engine.dev/#showcase)**
 >
 > **Reproduce locally in 60 seconds · 0 external assets · 0 API keys · Dual-licensed [`Apache-2.0`](LICENSE-APACHE) OR [`MIT`](LICENSE-MIT)**
 
@@ -33,9 +33,12 @@ Verified end-to-end with `run_benchmark.sh` (`build_ms: 593 ms`, `0-bit` replay 
 | `entity:46` | `CASE_5_SUBPIXEL_SCALE` | **AMBIGUOUS** | `STAGE_B_RASTER` / `SUBPIXEL_OR_CULLED` | `0` | `True` | `axis_scales: [0.0005, 0.0005, 0.0005]`, `det_3x3: 0.000000` |
 | `entity:47` | `CASE_6_VISIBLE_CONTROL` | PASS | `VISIBLE` / `VISIBLE` | **`6,384`** | `True` | Clean control bbox `[479, 150, 96, 70]` (0 false positives) |
 
-**Root-Cause Identification Score:**
-- **Single RGB Screenshot Baseline:** **`1 / 6`** (`16.7%`)
-- **Reify v0.3.0 32-bit Causal ID + `why-invisible`:** **`6 / 6`** (`100.0%`)
+**Structural Observability Score:**
+- **Single-View RGB Structural Observability Baseline:** **`1 / 6`** (`16.7%`)
+- **Reify v0.3.0 Structured Causal Probes (`ObjectID` + Depth/Occlusion + `why-invisible`):** **`6 / 6`** (`100.0%`)
+
+> [!NOTE]
+> **Methodology Clarification:** The `1 / 6` RGB column reflects the **deterministic structural observability baseline** defined in [`evaluate_rgb_vs_causal.py`](evaluate_rgb_vs_causal.py) — capturing single-view RGB pixel ambiguity (four distinct failure modes collapse to `0` visible target pixels, and one shares an identical PBR material with its backdrop) rather than running a vision-language model over PNG pixels. Contrast this with Reify's structured multi-channel causal probes (6-channel G-buffer/ID/depth/occlusion/audio causal probes on Linux Vulkan and 4-channel `rgba8`/`depth`/`object_id`/`shadow_mask` + `why-invisible` probes on macOS Metal), which expose the missing root-cause channels directly from the renderer.
 
 ### Sample Raw Output (`reify why-invisible --target entity:42`)
 
@@ -76,6 +79,9 @@ Want to inspect the rendered scene visually or feed it to your own coding agent?
 If you want deterministic C++23 3D simulation, frozen `208-byte` C ABI (`0x2aef63a7477ad85e`), `18` selective-link CMake modules, `29` CLI & MCP tools, and native Metal / Vulkan 1.4 causal debugging for your coding agents:
 
 - **★ Star the Main Engine Repository:** [`https://github.com/reify-engine/reify`](https://github.com/reify-engine/reify)
-- **▶ Live 4-Universe C++23 WASM Playground (0 install):** [`https://reify-engine.dev/play/`](https://reify-engine.dev/play/)
+- **▶ Live 149 KB (47 KB gzipped) C++23 WASM Playground (0 install):** [`https://reify-engine.dev/play/`](https://reify-engine.dev/play/)
+- **Built with Reify (`SUBSTRATA` Showcase):** [`https://reify-engine.dev/#showcase`](https://reify-engine.dev/#showcase) — selectively links 5 Reify SDK `v0.3.0` modules (`core`, `session`, `audio`, `audio_device`, `platform`) for deterministic `.aei3` replay and `ae::audio`, paired with `SUBSTRATA`'s own custom Apple Metal hardware path tracer.
+- **1-Click GitHub Codespaces 3D Starter:** [`https://github.com/reify-engine/reify-starter-3d`](https://github.com/reify-engine/reify-starter-3d)
+- **GitHub Action & OCI Container (`ghcr.io/reify-engine/reify-sdk:0.3.0`):** [`https://github.com/reify-engine/setup-reify`](https://github.com/reify-engine/setup-reify)
 - **Agent Skill Pack & 29-Tool MCP Adapter:** [`https://github.com/reify-engine/reify-agent-skill`](https://github.com/reify-engine/reify-agent-skill)
 - **Agent Reference (`llms.txt`):** [`https://reify-engine.dev/llms.txt`](https://reify-engine.dev/llms.txt)
